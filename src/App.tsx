@@ -227,7 +227,7 @@ function App() {
           >
             <div className="w-64 h-64 md:w-80 md:h-80 rounded-[3rem] overflow-hidden relative z-10 shadow-2xl border-[12px] border-white ring-1 ring-slate-200 bg-slate-100">
               <img 
-                src="https://i.ibb.co/C38r5N7M/IMG-20250101-133502.jpg" 
+                src="/01.jpg" 
                 alt="B Abhinav Varma" 
                 className="w-full h-full object-cover block"
                 loading="eager"
