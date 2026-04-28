@@ -9,7 +9,10 @@ import {
   LuChevronRight as ChevronRight,
   LuChevronDown,
   LuSparkles as Sparkles,
-  LuCheck as CheckCircle
+  LuCheck as CheckCircle,
+  LuMenu as Menu,
+  LuX as X,
+  LuGlobe as Globe
 } from 'react-icons/lu';
 import { 
   FaGithub as Github, 
@@ -144,38 +147,68 @@ const ExperienceItem = ({
 );
 
 function App() {
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-100">
+      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-lg z-50 border-b border-slate-100">
         <div className="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
           <span className="text-xl font-black tracking-tighter text-slate-900">ABHINAV.</span>
-          <div className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+          
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex gap-8 text-sm font-bold text-slate-500">
             <a href="#about" className="hover:text-blue-600 transition-colors">About</a>
             <a href="#experience" className="hover:text-blue-600 transition-colors">Experience</a>
             <a href="#projects" className="hover:text-blue-600 transition-colors">Projects</a>
             <a href="#hackathons" className="hover:text-blue-600 transition-colors">Hackathons</a>
             <a href="#skills" className="hover:text-blue-600 transition-colors">Skills</a>
-            <a href="#contact" className="hover:text-blue-600 transition-colors">Contact</a>
           </div>
-          <a 
-            href="#contact" 
-            className="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-all active:scale-95"
-          >
-            Let's Talk
-          </a>
+
+          <div className="flex items-center gap-4">
+            <a 
+              href="#contact" 
+              className="hidden sm:block px-6 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-all active:scale-95"
+            >
+              Let's Talk
+            </a>
+            
+            {/* Mobile Menu Toggle */}
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2 text-slate-900"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Menu Overlay */}
+        <motion.div 
+          initial={false}
+          animate={{ height: isMenuOpen ? 'auto' : 0, opacity: isMenuOpen ? 1 : 0 }}
+          className="lg:hidden overflow-hidden bg-white border-b border-slate-100"
+        >
+          <div className="flex flex-col p-6 gap-4 text-lg font-bold text-slate-900">
+            <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
+            <a href="#experience" onClick={() => setIsMenuOpen(false)}>Experience</a>
+            <a href="#projects" onClick={() => setIsMenuOpen(false)}>Projects</a>
+            <a href="#hackathons" onClick={() => setIsMenuOpen(false)}>Hackathons</a>
+            <a href="#skills" onClick={() => setIsMenuOpen(false)}>Skills</a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="text-blue-600">Contact</a>
+          </div>
+        </motion.div>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-40 pb-24 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+      <section className="pt-32 lg:pt-48 pb-16 lg:pb-24 px-6 overflow-hidden">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex-1 space-y-8"
+            className="flex-1 space-y-6 lg:space-y-8 text-center lg:text-left order-2 lg:order-1"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-100">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs sm:text-sm font-bold border border-blue-100 mx-auto lg:mx-0">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
@@ -183,39 +216,42 @@ function App() {
               Available for Internships & Projects
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
-              Building the future <br />
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
+              Building the future <br className="hidden sm:block" />
               <span className="text-blue-600">with AI & Code.</span>
             </h1>
             
-            <p className="text-xl text-slate-600 leading-relaxed max-w-xl">
-              I'm <span className="font-semibold text-slate-900">B Abhinav Varma</span>, an AIML undergraduate student. 
+            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+              I'm <span className="font-bold text-slate-900">B Abhinav Varma</span>, an AIML undergraduate student based in Bengaluru. 
               I specialize in building intelligent systems and robust full-stack applications.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4">
               <a 
                 href="#contact" 
-                className="px-8 py-4 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/25 active:scale-95 flex items-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/25 active:scale-95 flex items-center justify-center gap-2"
               >
                 Contact Me <ChevronRight size={18} />
               </a>
               <div className="flex gap-3">
-                <a href="https://github.com/abhinavv0516" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all active:scale-95 border border-slate-100">
+                <a href="https://github.com/abhinavv0516" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all active:scale-95 border border-slate-100 shadow-sm">
                   <Github size={24} />
                 </a>
-                <a href="https://www.linkedin.com/in/abhinavv0516/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all active:scale-95 border border-slate-100">
+                <a href="https://www.linkedin.com/in/abhinavv0516/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all active:scale-95 border border-slate-100 shadow-sm">
                   <Linkedin size={24} />
+                </a>
+                <a href="https://abhinavv0516.github.io" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all active:scale-95 border border-slate-100 shadow-sm">
+                  <Globe size={24} />
                 </a>
               </div>
             </div>
 
-              <div className="flex items-center gap-6 text-sm font-medium text-slate-500 pt-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 text-sm font-bold text-slate-400 pt-4">
               <div className="flex items-center gap-2">
-                <MapPin size={16} /> Bengaluru, India
+                <MapPin size={16} className="text-blue-500" /> Bengaluru
               </div>
               <div className="flex items-center gap-2">
-                <Code2 size={16} /> Aspiring AI Engineer
+                <Code2 size={16} className="text-blue-500" /> Aspiring AI Engineer
               </div>
             </div>
           </motion.div>
@@ -223,18 +259,33 @@ function App() {
             <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative"
+            className="relative order-1 lg:order-2"
           >
-            <div className="w-64 h-64 md:w-80 md:h-80 rounded-[3rem] overflow-hidden relative z-10 shadow-2xl border-[12px] border-white ring-1 ring-slate-200 bg-slate-100">
+            <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-[2.5rem] lg:rounded-[3rem] overflow-hidden relative z-10 shadow-2xl border-[8px] lg:border-[12px] border-white ring-1 ring-slate-200 bg-slate-100 flex items-center justify-center">
+              {/* Desktop Image (Passport) - Shown on screens larger than 'lg' (laptop) */}
               <img 
-                src="/01.jpg" 
+                src="/pic.jpeg" 
                 alt="B Abhinav Varma" 
-                className="w-full h-full object-cover block"
+                className="hidden lg:block w-full h-full object-cover rounded-[2.5rem]"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/pic.jpeg";
+                }}
+                loading="eager"
+              />
+              
+              {/* Mobile Image (Lanyard) - Shown on small screens up to 'lg' */}
+              <img 
+                src="/pic.jpeg" 
+                alt="B Abhinav Varma" 
+                className="block lg:hidden w-full h-full object-cover rounded-[2.5rem]"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/pic.jpeg";
+                }}
                 loading="eager"
               />
             </div>
-            <div className="absolute -top-8 -right-8 w-40 h-40 bg-blue-600/5 rounded-full blur-3xl -z-0"></div>
-            <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-indigo-600/5 rounded-full blur-3xl -z-0"></div>
+            <div className="absolute -top-4 -right-4 lg:-top-8 lg:-right-8 w-32 h-32 lg:w-40 lg:h-40 bg-blue-600/10 rounded-full blur-3xl -z-0"></div>
+            <div className="absolute -bottom-4 -left-4 lg:-bottom-8 lg:-left-8 w-32 h-32 lg:w-40 lg:h-40 bg-indigo-600/10 rounded-full blur-3xl -z-0"></div>
           </motion.div>
         </div>
       </section>
@@ -288,10 +339,10 @@ function App() {
               description="Building various web applications using the MERN stack (MongoDB, Express, React, Node.js). Focused on developing scalable backend architectures and responsive frontend components."
             />
             <ExperienceItem 
-              company="Professional Trainee"
-              role="Data Analytics & Python Intern"
+              company="Samsung Innovation Campus"
+              role="Trainee Intern"
               period="Dec 2024 – Feb 2025"
-              description="Focused on Python programming, Data Structures & Algorithms (DSA), and SQL. Gained hands-on experience in data analytics and visualization, converting raw data into actionable insights."
+              description="Samsung Innovation Campus trainee program focusing on Python, data analytics, SQL, and data visualization. Developed analytics reports, automated data workflows, and turned raw datasets into actionable business insights."
             />
           </div>
         </div>
@@ -311,12 +362,12 @@ function App() {
               title="OmniWard"
               description="Advanced surveillance and security system for modern monitoring."
               details={[
-                "National Finalist in Innovate S2026",
+                "National Finalist in India Innovates 2026",
                 "Integrated AI for real-time anomaly detection",
                 "Developed a central dashboard for multi-device management"
               ]}
               tags={['IoT', 'AI', 'Security', 'React']}
-              award="Finalist, Innovate S2026"
+              award="Finalist, India Innovates 2026"
               link="https://github.com/abhinavv0516/OmniWard_ai"
             />
             <ProjectCard 
@@ -393,7 +444,7 @@ function App() {
             >
               <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-500"></div>
               <Award className="mb-8 text-blue-200" size={48} />
-              <h3 className="text-3xl font-black mb-4 leading-tight">Innovate S2026</h3>
+              <h3 className="text-3xl font-black mb-4 leading-tight">India Innovates 2026</h3>
               <p className="text-blue-100 text-lg mb-8 leading-relaxed opacity-90">
                 Recognized as a <span className="font-bold text-white underline decoration-blue-300 underline-offset-4">National Finalist</span> for <span className="font-bold text-white">OmniWard</span>. 
                 One of the top teams selected from across Bengaluru for breakthrough innovation in smart security systems.
@@ -418,7 +469,8 @@ function App() {
               </p>
               <div className="flex gap-4">
                 <a 
-                  href="mailto:abhinavv0516@gmail.com?subject=Hackathon Invitation" 
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinavv0516@gmail.com" 
+                  target="_blank" rel="noopener noreferrer"
                   className="px-6 py-3 rounded-xl bg-white text-slate-900 text-sm font-bold hover:bg-slate-100 transition-all active:scale-95"
                 >
                   Invite Me
@@ -500,22 +552,46 @@ function App() {
               </div>
             </div>
 
-            <div className="bg-slate-900 rounded-[2.5rem] p-12 text-white relative overflow-hidden flex flex-col justify-center">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full"></div>
-              <Sparkles className="text-blue-400 mb-8" size={48} />
-              <h3 className="text-3xl font-black mb-6 leading-tight">Currently focusing on <br/><span className="text-blue-400">Generative AI & LLMs</span></h3>
-              <p className="text-slate-400 text-lg leading-relaxed mb-8">
-                I'm deepening my expertise in Transformer architectures, fine-tuning large language models, and building RAG (Retrieval-Augmented Generation) pipelines to create more intelligent, context-aware applications.
-              </p>
-              <div className="space-y-4">
-                {['Transformer Architectures', 'Vector Databases', 'Prompt Engineering'].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm font-bold">
-                    <CheckCircle className="text-blue-500" size={18} />
-                    {item}
-                  </div>
-                ))}
+            <motion.div 
+              initial={{ x: 20, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              className="bg-slate-900 rounded-[2.5rem] p-12 text-white relative overflow-hidden flex flex-col justify-center border border-slate-800 group"
+            >
+              <motion.div 
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                  opacity: [0.1, 0.2, 0.1] 
+                }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute -top-20 -right-20 w-80 h-80 bg-blue-500 rounded-full blur-[100px]"
+              ></motion.div>
+              
+              <div className="relative z-10">
+                <Sparkles className="text-blue-400 mb-8 animate-pulse" size={48} />
+                <h3 className="text-3xl font-black mb-6 leading-tight">Focusing on <br/><span className="text-blue-400">Generative AI</span></h3>
+                <p className="text-slate-400 text-lg leading-relaxed mb-10">
+                  Deep-diving into <span className="text-white font-semibold">Transformer architectures</span> and <span className="text-white font-semibold">LLM fine-tuning</span> to build the next generation of intelligent systems.
+                </p>
+                <div className="grid gap-4">
+                  {[
+                    { title: 'Transformer Architectures', desc: 'Understanding self-attention' },
+                    { title: 'Vector Databases', desc: 'Implementing RAG pipelines' },
+                    { title: 'Prompt Engineering', desc: 'Optimizing model output' }
+                  ].map((item) => (
+                    <div key={item.title} className="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                      <div className="mt-1 p-1 rounded-full bg-blue-500/20">
+                        <CheckCircle className="text-blue-400" size={14} />
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-white">{item.title}</div>
+                        <div className="text-xs text-slate-500 font-medium">{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -563,7 +639,8 @@ function App() {
           
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a 
-              href="mailto:abhinavv0516@gmail.com" 
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinavv0516@gmail.com" 
+              target="_blank" rel="noopener noreferrer"
               className="w-full md:w-auto px-10 py-5 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl shadow-slate-900/20"
             >
               <Mail size={22} /> abhinavv0516@gmail.com
@@ -599,7 +676,7 @@ function App() {
           <div className="flex gap-8 text-sm font-black uppercase tracking-widest text-slate-400">
             <a href="https://github.com/abhinavv0516" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Github</a>
             <a href="https://www.linkedin.com/in/abhinavv0516/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Linkedin</a>
-            <a href="mailto:abhinavv0516@gmail.com" className="hover:text-blue-600 transition-colors">Email</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinavv0516@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Email</a>
           </div>
         </div>
       </footer>
